@@ -1,0 +1,22 @@
+---
+description: Framework web NestJS, hexagonal, PostgreSQL. Vale em toda sessão.
+alwaysApply: true
+---
+
+# Framework web-app
+
+Este repositório segue `docs/framework/`. `docs/projeto.md` diz o nome do produto, o frontend (`react` ou `next`), se existe fila e quais módulos existem.
+
+Antes de criar ou alterar código:
+
+1. Leia `docs/projeto.md`.
+2. Leia `docs/framework/00-como-usar.md` e só os arquivos que ele indicar para a tarefa.
+3. Mantenha a stack, a árvore de pastas e os comandos definidos. Arquivo novo entra no lugar que a estrutura já nomeia.
+4. Domínio e casos de uso importam TypeScript do próprio módulo. Nest, Prisma, HTTP, Redis e BullMQ ficam em infraestrutura, apresentação ou composição do módulo.
+5. Mudança de schema gera uma migration nova. Produção aplica com `prisma migrate deploy`.
+6. O ambiente local sobe com `pnpm up`.
+7. Commit usa `tipo(escopo): título`, linha em branco e descrição, como em `docs/framework/13-convencoes.md`. A mensagem acaba na descrição. Sem `Co-authored-by`, `Signed-off-by` ou outra assinatura.
+8. Deploy, workflows, compose de produção, nginx e portas seguem `docs/framework/12-deploy.md`. Nada é compilado na VPS, nenhum deploy usa `git pull` e nenhuma porta é publicada em `0.0.0.0`. Workflow que chama outro declara as permissões que o chamado exige.
+9. Token, senha, chave privada ou `.env` real nunca vão para o repositório, para um workflow ou para um arquivo versionado. Segredo de deploy fica no environment `production` do GitHub. Segredo da aplicação fica no `.env` da VPS, com permissão `600`.
+
+Se `docs/projeto.md` não tiver `frontend` ou `fila`, pare e peça os dois. Não escolha no lugar de quem pediu o projeto.
