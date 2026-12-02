@@ -1,0 +1,103 @@
+name: deploy
+
+on:
+  workflow_call:
+    inputs:
+      sha:
+        description: SHA do commit cujo artefato web-dist-<sha> sera publicado
+        required: true
+        type: string
+      run_id:
+        description: ID da execucao que gerou o artefato (vazio usa a execucao atual)
+        required: false
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: SHA do commit cujo artefato web-dist-<sha> sera publicado
+        required: true
+        type: string
+      run_id:
+        description: ID da execucao images que gerou o artefato (vazio usa a execucao atual)
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  packages: read
+  actions: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+    env:
+      DEPLOY_DIR: ${{ secrets.DEPLOY_PATH }}
+      RELEASE: ${{ inputs.sha }}
+    steps:
+      - name: Baixa o artefato do build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-dist-${{ inputs.sha }}
+          path: dist
+          run-id: ${{ inputs.run_id || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Prepara a chave SSH de deploy
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Envia a release para a VPS
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key -o BatchMode=yes $DEPLOY_USER@$DEPLOY_HOST"
+          $SSH "mkdir -p /var/www/landing-page-vh/releases/$RELEASE $DEPLOY_DIR"
+          tar -C dist -czf - . | $SSH "tar -xzf - -C /var/www/landing-page-vh/releases/$RELEASE"
+          scp -i ~/.ssh/deploy_key -o BatchMode=yes deploy/nginx/landing-page-vh.conf "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_DIR/landing-page-vh.conf"
+
+      - name: Troca a versao ativa e aplica o nginx
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" bash -s -- "$RELEASE" <<'REMOTE'
+          set -euo pipefail
+          RELEASE="$1"
+          cd /var/www/landing-page-vh
+          ln -sfn "releases/$RELEASE" current.tmp
+          mv -Tf current.tmp current
+          ls -1dt releases/*/ | tail -n +6 | xargs -r rm -rf
+          sudo -n /usr/local/sbin/landing-page-vh-nginx
+          REMOTE
+
+      - name: Confere a publicacao
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" \
+            "echo $RELEASE > $DEPLOY_DIR/.deploy-sha"
+          sleep 3
+          status=$(curl -s -o /dev/null -w '%{http_code}' https://victor-hugo.nextstage.tech/)
+          echo "GET https://victor-hugo.nextstage.tech/ -> $status"
+          test "$status" = "200"

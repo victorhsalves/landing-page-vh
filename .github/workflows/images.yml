@@ -1,0 +1,47 @@
+name: images
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: read
+  actions: read
+
+jobs:
+  web-dist:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter web build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist-${{ github.sha }}
+          path: apps/web/dist
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    needs: web-dist
+    permissions:
+      contents: read
+      packages: read
+      actions: read
+    uses: ./.github/workflows/deploy.yml
+    with:
+      sha: ${{ github.sha }}
+    secrets: inherit
