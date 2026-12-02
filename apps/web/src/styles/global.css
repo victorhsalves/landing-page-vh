@@ -235,6 +235,21 @@ ol {
   color: var(--primary-hover);
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-toggle__flag {
+  display: block;
+  width: 1.2rem;
+  height: 0.85rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
 /* Botoes e etiquetas */
 
 .actions {

@@ -7,6 +7,49 @@ interface SiteHeaderProps {
   onToggleLanguage: () => void;
 }
 
+function BrazilFlag() {
+  return (
+    <svg
+      className="lang-toggle__flag"
+      viewBox="0 0 60 42"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="60" height="42" fill="#009c3b" />
+      <polygon points="30,4 56,21 30,38 4,21" fill="#ffdf00" />
+      <circle cx="30" cy="21" r="9" fill="#002776" />
+    </svg>
+  );
+}
+
+function UnitedStatesFlag() {
+  const stripeHeight = 42 / 13;
+  const stripes = Array.from({ length: 13 }, (_, index) => index);
+
+  return (
+    <svg
+      className="lang-toggle__flag"
+      viewBox="0 0 60 42"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="60" height="42" fill="#ffffff" />
+      {stripes
+        .filter((index) => index % 2 === 0)
+        .map((index) => (
+          <rect
+            key={index}
+            y={index * stripeHeight}
+            width="60"
+            height={stripeHeight}
+            fill="#b22234"
+          />
+        ))}
+      <rect width="24" height={stripeHeight * 7} fill="#3c3b6e" />
+    </svg>
+  );
+}
+
 export function SiteHeader({
   nav,
   brand,
@@ -37,7 +80,17 @@ export function SiteHeader({
           onClick={onToggleLanguage}
           aria-label={nav.switchLanguage}
         >
-          {language === "pt" ? "EN" : "PT"}
+          {language === "pt" ? (
+            <>
+              <UnitedStatesFlag />
+              <span>EN</span>
+            </>
+          ) : (
+            <>
+              <BrazilFlag />
+              <span>PT</span>
+            </>
+          )}
         </button>
       </div>
     </header>
