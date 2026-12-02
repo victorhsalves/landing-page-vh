@@ -859,11 +859,14 @@ ol {
   display: flex;
   align-items: stretch;
   gap: 0;
-  margin-top: 2rem;
+  /* Espaco acima dos botoes para o tooltip de copia nao ser cortado */
+  margin-top: calc(2rem - 2.75rem);
+  padding-top: 2.75rem;
   overflow-x: auto;
 }
 
 .contact-button {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
@@ -884,6 +887,43 @@ ol {
     border-color 0.2s var(--ease),
     background 0.2s var(--ease),
     color 0.2s var(--ease);
+}
+
+.contact-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  z-index: 2;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--primary);
+  background: var(--surface-strong);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.contact-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border: 5px solid transparent;
+  border-top-color: var(--primary);
+}
+
+.contact-tooltip--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .contact-button:first-child {

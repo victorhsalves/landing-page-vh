@@ -162,7 +162,13 @@ function EmailButton({
       </span>
       <span className="contact-button__value">{email}</span>
       <span className="visually-hidden">{copyLabel}</span>
-      <span className="visually-hidden" aria-live="polite">
+      <span
+        className={
+          copied ? "contact-tooltip contact-tooltip--visible" : "contact-tooltip"
+        }
+        role="status"
+        aria-live="polite"
+      >
         {copied ? copiedLabel : ""}
       </span>
     </button>
