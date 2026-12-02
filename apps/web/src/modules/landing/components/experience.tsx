@@ -28,9 +28,14 @@ export function Experience({ copy }: ExperienceProps) {
               <Reveal delay={Math.min(index, 3) * 60}>
                 <article className="job">
                   <header className="job__header">
-                    <div>
-                      <h3 className="job__role">{item.role}</h3>
-                      <p className="job__company">{item.company}</p>
+                    <div className="job__identity">
+                      <span className={item.logoDark ? "job__logo job__logo--dark" : "job__logo"}>
+                        <img src={item.logo} alt="" width="120" height="48" loading="lazy" decoding="async" />
+                      </span>
+                      <div>
+                        <h3 className="job__role">{item.company}</h3>
+                        <p className="job__company">{item.role}</p>
+                      </div>
                     </div>
                     <div className="job__meta">
                       <span>{item.period}</span>

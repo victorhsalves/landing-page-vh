@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="100"
+   height="99.999947"
+   viewBox="0 0 26.458334 26.45832"
+   version="1.1"
+   id="svg863"
+   inkscape:version="0.92.5 (2060ec1f9f, 2020-04-08)"
+   sodipodi:docname="favicon.svg">
+  <defs
+     id="defs857" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.7"
+     inkscape:cx="146.15154"
+     inkscape:cy="29.472066"
+     inkscape:document-units="px"
+     inkscape:current-layer="Layer1001"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     units="px"
+     inkscape:window-width="1528"
+     inkscape:window-height="836"
+     inkscape:window-x="72"
+     inkscape:window-y="27"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata860">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Camada 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(22.760092,-137.29828)">
+    <g
+       id="layer1-3"
+       transform="translate(-35.907737,1.5119056)">
+      <g
+         id="Layer1001"
+         transform="matrix(0.22497169,0,0,0.22497169,22.568627,75.89158)">
+        <g
+           id="g1454"
+           transform="matrix(0.63083467,0,0,0.63083467,-15.459278,141.70038)">
+          <path
+             inkscape:connector-curvature="0"
+             d="M 119.9845,383.8399 H -18.101 c -13.1305,0 -23.7753,-10.6448 -23.7753,-23.7752 V 221.9792 c 0,-13.5701 11.0006,-24.5706 24.5706,-24.5706 h 154.7239 c 3.9412,0 7.1369,3.1956 7.1369,7.1368 v 154.7239 c 0,13.5701 -11.0006,24.5706 -24.5706,24.5706 z"
+             style="fill:#003c75;fill-rule:evenodd"
+             id="path4" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 77.6736,286.6458 0.0189,0.0136 v -0.0272 z"
+             style="fill:none"
+             id="path6" />
+          <path
+             inkscape:connector-curvature="0"
+             d="m 24.8962,286.6594 v 38.5661 L 51.2943,305.9286 24.9145,286.6458 Z m 71.2334,-52.0701 v 0 l -44.8353,32.7737 26.3793,19.2828 0.0189,-0.0136 v 0.0272 38.5661 15.4092 c 0,4.1848 3.3927,7.5775 7.5775,7.5775 h 15.9792 c 4.1854,0 7.5781,-3.3927 7.5781,-7.5775 v -15.6974 -38.5655 -45.3357 c 0,-6.5353 -7.4219,-10.3031 -12.6977,-6.4468 z"
+             style="fill:#cb8625;fill-rule:evenodd"
+             id="path8" />
+          <path
+             inkscape:connector-curvature="0"
+             d="M 77.6736,286.6458 51.2943,267.363 6.4591,234.5893 c -5.2763,-3.8563 -12.6977,-0.0885 -12.6977,6.4468 v 45.3357 38.5655 15.6974 c 0,4.1848 3.3927,7.5775 7.5775,7.5775 h 15.9792 c 4.1854,0 7.5781,-3.3927 7.5781,-7.5775 v -15.4092 -38.5661 -0.0272 l 0.0183,0.0136 26.3798,19.2828 26.3982,19.2969 v -38.5661 z"
+             style="fill:#ffffff;fill-rule:evenodd"
+             id="path10" />
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

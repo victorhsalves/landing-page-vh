@@ -15,6 +15,8 @@ export interface Metric {
 
 export interface ExperienceItem {
   company: string;
+  logo: string;
+  logoDark?: boolean;
   role: string;
   period: string;
   remote: boolean;
