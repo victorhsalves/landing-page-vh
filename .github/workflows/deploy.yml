@@ -45,6 +45,11 @@ jobs:
       DEPLOY_DIR: ${{ secrets.DEPLOY_PATH }}
       RELEASE: ${{ inputs.sha }}
     steps:
+      - name: Faz checkout do commit para obter o vhost do nginx
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+
       - name: Baixa o artefato do build
         uses: actions/download-artifact@v4
         with:
