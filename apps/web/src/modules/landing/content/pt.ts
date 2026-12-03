@@ -245,28 +245,52 @@ export const pt: Dictionary = {
   projects: {
     eyebrow: "Projetos",
     title: "Em produção",
-    subtitle:
-      "Aplicações que estão no ar.",
+    subtitle: "Aplicações que estão no ar.",
     comingSoon: "Em breve",
     visit: "Visitar projeto",
+    repository: "Ver repositório",
     items: [
       {
-        name: "Projeto em produção",
+        name: "NextStage",
         description:
-          "Espaço reservado para o primeiro projeto publicado, com descrição, stack e link de acesso.",
-        stack: ["TypeScript", "NestJS", "React"],
+          "Site de artigos de review de produtos gerados por IA, com acompanhamento de ofertas e preços, comparativos e destaques de oportunidades.",
+        stack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "TypeORM"],
+        url: "https://nextstage.tech",
       },
       {
-        name: "Projeto em produção",
+        name: "Landing Page NextStage",
         description:
-          "Espaço reservado para o próximo projeto, com o mesmo formato e destaque visual.",
-        stack: ["Node.js", "PostgreSQL", "Docker"],
+          "Landing page para oferecer serviços de tráfego pago, desenvolvimento de software e marketing digital.",
+        stack: ["Next.js", "React"],
+        url: "https://lp.nextstage.tech",
       },
       {
-        name: "Projeto em produção",
+        name: "Personalize-se",
         description:
-          "Espaço reservado para novos lançamentos. Basta preencher os dados e o link.",
-        stack: ["Next.js", "Redis", "CI/CD"],
+          "Loja de produtos personalizados em São Luís, com presentes feitos sob medida, como canecas e camisas.",
+        stack: ["Next.js", "React"],
+        url: "https://personalize-se.nextstage.tech",
+      },
+      {
+        name: "Crash Game",
+        description:
+          "Jogo multiplayer de crash: apostas antes da rodada, multiplicador em tempo real e cash out antes do crash.",
+        stack: ["React", "NestJS", "PostgreSQL", "RabbitMQ", "Socket.IO"],
+        url: "https://crash.nextstage.tech",
+      },
+      {
+        name: "BoletoZap",
+        description:
+          "Automação que monitora e-mails de boletos (Gmail e Outlook) e envia os anexos ou alertas para o WhatsApp. Roda em servidor local, sem acesso público.",
+        stack: ["Node.js", "Baileys", "Gmail API", "IMAP", "node-cron"],
+        repoUrl: "https://github.com/victorhsalves/boleto-zap",
+      },
+      {
+        name: "Vigilante 2026",
+        description:
+          "Combate arcade entre carros, com armas montadas e um paredão de som que aumenta o poder do veículo. Build para Windows disponível nas releases.",
+        stack: ["Unity", "C#", "Netcode for GameObjects", "Unity Lobby"],
+        repoUrl: "https://github.com/victorhsalves/vigilante-2026-build",
       },
     ],
   },

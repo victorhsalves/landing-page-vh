@@ -34,6 +34,7 @@ export interface ProjectItem {
   description: string;
   stack: string[];
   url?: string;
+  repoUrl?: string;
 }
 
 export interface Dictionary {
@@ -76,6 +77,7 @@ export interface Dictionary {
     subtitle: string;
     comingSoon: string;
     visit: string;
+    repository: string;
     items: ProjectItem[];
   };
   credentials: {

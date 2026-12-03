@@ -2,6 +2,7 @@ import type { PointerEvent } from "react";
 import { useRef } from "react";
 import { useReducedMotion } from "../../../shared/hooks/use-reduced-motion";
 import type { Dictionary, ProjectItem } from "../content/types";
+import { ExternalIcon } from "./external-icon";
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -35,7 +36,7 @@ export function ProjectCard({ project, copy }: ProjectCardProps) {
       onPointerLeave={reset}
     >
       <div className="project-card__top">
-        {project.url ? null : (
+        {project.url || project.repoUrl ? null : (
           <span className="badge badge--muted">{copy.comingSoon}</span>
         )}
       </div>
@@ -48,15 +49,31 @@ export function ProjectCard({ project, copy }: ProjectCardProps) {
           </li>
         ))}
       </ul>
-      {project.url ? (
-        <a
-          className="project-card__link"
-          href={project.url}
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          {copy.visit}
-        </a>
+      {project.url || project.repoUrl ? (
+        <div className="project-card__links">
+          {project.url ? (
+            <a
+              className="project-card__link"
+              href={project.url}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {copy.visit}
+              <ExternalIcon className="project-card__link-icon" />
+            </a>
+          ) : null}
+          {project.repoUrl ? (
+            <a
+              className="project-card__link"
+              href={project.repoUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {copy.repository}
+              <ExternalIcon className="project-card__link-icon" />
+            </a>
+          ) : null}
+        </div>
       ) : null}
     </article>
   );

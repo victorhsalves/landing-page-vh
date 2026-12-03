@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import type { Dictionary } from "../content/types";
 import { contactLinks } from "../content/links";
+import { ExternalIcon } from "./external-icon";
 import { Reveal } from "./reveal";
 
 const ContactScene = lazy(() =>
@@ -92,40 +93,6 @@ function CheckIcon() {
   );
 }
 
-function ExternalIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className="contact-button__external"
-    >
-      <path
-        d="M14 5h5v5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M19 5 10 14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M19 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function EmailButton({
   email,
   title,
@@ -164,7 +131,9 @@ function EmailButton({
       <span className="visually-hidden">{copyLabel}</span>
       <span
         className={
-          copied ? "contact-tooltip contact-tooltip--visible" : "contact-tooltip"
+          copied
+            ? "contact-tooltip contact-tooltip--visible"
+            : "contact-tooltip"
         }
         role="status"
         aria-live="polite"

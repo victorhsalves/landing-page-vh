@@ -239,28 +239,52 @@ export const en: Dictionary = {
   projects: {
     eyebrow: "Projects",
     title: "In production",
-    subtitle:
-      "Applications that are live.",
+    subtitle: "Applications that are live.",
     comingSoon: "Coming soon",
     visit: "Visit project",
+    repository: "View repository",
     items: [
       {
-        name: "Project in production",
+        name: "NextStage",
         description:
-          "Reserved space for the first published project, with description, stack and access link.",
-        stack: ["TypeScript", "NestJS", "React"],
+          "Website with AI-generated product review articles, with tracking of offers and prices, comparisons and deal highlights.",
+        stack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "TypeORM"],
+        url: "https://nextstage.tech",
       },
       {
-        name: "Project in production",
+        name: "Landing Page NextStage",
         description:
-          "Reserved space for the next project, with the same format and visual emphasis.",
-        stack: ["Node.js", "PostgreSQL", "Docker"],
+          "Landing page offering paid traffic, software development and digital marketing services.",
+        stack: ["Next.js", "React"],
+        url: "https://lp.nextstage.tech",
       },
       {
-        name: "Project in production",
+        name: "Personalize-se",
         description:
-          "Reserved space for new launches. Just fill in the data and the link.",
-        stack: ["Next.js", "Redis", "CI/CD"],
+          "A custom products store in São Luís, with made-to-order gifts such as mugs and shirts.",
+        stack: ["Next.js", "React"],
+        url: "https://personalize-se.nextstage.tech",
+      },
+      {
+        name: "Crash Game",
+        description:
+          "A multiplayer crash game: bets before the round, a live multiplier and cash out before the crash.",
+        stack: ["React", "NestJS", "PostgreSQL", "RabbitMQ", "Socket.IO"],
+        url: "https://crash.nextstage.tech",
+      },
+      {
+        name: "BoletoZap",
+        description:
+          "Automation that monitors bill emails (Gmail and Outlook) and sends the attachments or alerts to WhatsApp. Runs on a local server, with no public access.",
+        stack: ["Node.js", "Baileys", "Gmail API", "IMAP", "node-cron"],
+        repoUrl: "https://github.com/victorhsalves/boleto-zap",
+      },
+      {
+        name: "Vigilante 2026",
+        description:
+          "Arcade car combat with mounted weapons and a sound wall that boosts your vehicle. Windows build available in the releases.",
+        stack: ["Unity", "C#", "Netcode for GameObjects", "Unity Lobby"],
+        repoUrl: "https://github.com/victorhsalves/vigilante-2026-build",
       },
     ],
   },

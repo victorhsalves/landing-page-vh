@@ -780,6 +780,24 @@ ol {
   text-decoration: underline;
 }
 
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.project-card__link-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
 /* Formacao */
 
 .credentials__grid {
