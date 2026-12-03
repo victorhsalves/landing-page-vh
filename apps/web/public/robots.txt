@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://victor-hugo.nextstage.tech
+Sitemap: https://victor-hugo.nextstage.tech/sitemap.xml

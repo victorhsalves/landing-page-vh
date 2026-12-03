@@ -20,7 +20,7 @@ Ponto de atenção: o `docker-compose.yml` local sobe só o `web`. O `docker/` c
 - Idioma: português (padrão do currículo) e inglês, com troca na própria página. A escolha fica no `localStorage`.
 - Cenas 3D (hero e contato) são carregadas sob demanda, para o texto não esperar o Three.js. Sem WebGL, a página segue sem a cena. Com `prefers-reduced-motion`, as animações contínuas param.
 - Os PDFs do currículo estão em `apps/web/public/cv/`.
-- Os meta tags `og:url` e `canonical` não foram definidos, porque o domínio final ainda não existe.
+- SEO da página única fica no `index.html`: título, descrição, canonical, Open Graph, JSON-LD e a verificação do Google. O domínio canônico é `https://victor-hugo.nextstage.tech`. `robots.txt` e `sitemap.xml` são gerados no build a partir desse domínio.
 
 ## Riscos aceitos
 

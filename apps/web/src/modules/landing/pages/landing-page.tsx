@@ -45,7 +45,16 @@ export function LandingPage() {
     document
       .querySelector('meta[property="og:description"]')
       ?.setAttribute("content", copy.meta.description);
-  }, [copy]);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute("content", copy.meta.title);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute("content", copy.meta.description);
+    document
+      .querySelector('meta[property="og:locale"]')
+      ?.setAttribute("content", language === "pt" ? "pt_BR" : "en_US");
+  }, [copy, language]);
 
   useEffect(() => {
     try {
