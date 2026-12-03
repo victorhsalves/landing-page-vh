@@ -717,12 +717,60 @@ ol {
 
 /* Projetos */
 
+.projects__pager {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 3.5rem;
+}
+
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(18rem, auto));
   gap: 1.5rem;
-  margin-top: 3.5rem;
   perspective: 1200px;
+}
+
+.projects__slot {
+  min-height: 18rem;
+}
+
+.projects__page-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.projects__page-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.projects__page-button:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.projects__page-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.projects__page-status {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 .project-card {
@@ -1067,6 +1115,20 @@ ol {
 
   .project-card {
     padding: 1.5rem;
+  }
+
+  .projects__pager {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.4rem;
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .projects__slot {
+    display: none;
   }
 
   .hero__scroll {

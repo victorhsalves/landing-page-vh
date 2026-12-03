@@ -78,6 +78,9 @@ export interface Dictionary {
     comingSoon: string;
     visit: string;
     repository: string;
+    previousPage: string;
+    nextPage: string;
+    pageStatus: string;
     items: ProjectItem[];
   };
   credentials: {

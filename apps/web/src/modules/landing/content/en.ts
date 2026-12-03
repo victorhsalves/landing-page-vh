@@ -243,6 +243,9 @@ export const en: Dictionary = {
     comingSoon: "Coming soon",
     visit: "Visit project",
     repository: "View repository",
+    previousPage: "Previous page",
+    nextPage: "Next page",
+    pageStatus: "Page {page} of {pages}",
     items: [
       {
         name: "NextStage",
@@ -252,11 +255,11 @@ export const en: Dictionary = {
         url: "https://nextstage.tech",
       },
       {
-        name: "Landing Page NextStage",
+        name: "Prontuário",
         description:
-          "Landing page offering paid traffic, software development and digital marketing services.",
-        stack: ["Next.js", "React"],
-        url: "https://lp.nextstage.tech",
+          "Dental records for clinics, with patients, appointments and procedures.",
+        stack: ["Next.js", "NestJS", "PostgreSQL", "TypeORM"],
+        url: "https://prontuario.nextstage.tech",
       },
       {
         name: "Personalize-se",
@@ -271,6 +274,13 @@ export const en: Dictionary = {
           "A multiplayer crash game: bets before the round, a live multiplier and cash out before the crash.",
         stack: ["React", "NestJS", "PostgreSQL", "RabbitMQ", "Socket.IO"],
         url: "https://crash.nextstage.tech",
+      },
+      {
+        name: "Landing Page NextStage",
+        description:
+          "Landing page offering paid traffic, software development and digital marketing services.",
+        stack: ["Next.js", "React"],
+        url: "https://lp.nextstage.tech",
       },
       {
         name: "BoletoZap",
