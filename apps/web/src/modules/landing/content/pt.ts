@@ -282,11 +282,11 @@ export const pt: Dictionary = {
         url: "https://crash.nextstage.tech",
       },
       {
-        name: "Landing Page NextStage",
+        name: "Ponto a Ponto",
         description:
-          "Landing page para oferecer serviços de tráfego pago, desenvolvimento de software e marketing digital.",
-        stack: ["Next.js", "React"],
-        url: "https://lp.nextstage.tech",
+          "Gera gráficos de ponto-cruz a partir de uma imagem, com cores de linha DMC, edição ponto a ponto e exportação em PDF ou PNG.",
+        stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma"],
+        url: "https://ponto-a-ponto.nextstage.tech",
       },
       {
         name: "BoletoZap",
@@ -294,6 +294,13 @@ export const pt: Dictionary = {
           "Automação que monitora e-mails de boletos (Gmail e Outlook) e envia os anexos ou alertas para o WhatsApp. Roda em servidor local, sem acesso público.",
         stack: ["Node.js", "Baileys", "Gmail API", "IMAP", "node-cron"],
         repoUrl: "https://github.com/victorhsalves/boleto-zap",
+      },
+      {
+        name: "Landing Page NextStage",
+        description:
+          "Landing page para oferecer serviços de tráfego pago, desenvolvimento de software e marketing digital.",
+        stack: ["Next.js", "React"],
+        url: "https://lp.nextstage.tech",
       },
       {
         name: "Vigilante 2026",
