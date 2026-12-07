@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: "Victor Hugo Silva Alves | Senior Full Stack Developer",
     description:
-      "Senior Full Stack Developer. Scalable architectures with Node.js, NestJS, React and cloud. Portfolio, experience and contact.",
+      "Senior Full Stack Developer. Node.js, NestJS, React and cloud. Portfolio, experience and contact.",
     htmlLang: "en",
   },
   nav: {
@@ -22,17 +22,17 @@ export const en: Dictionary = {
     eyebrow: "Senior Full Stack Developer",
     titleStart: "I build systems that",
     titleAccent: "scale",
-    titleEnd: "without losing elegance.",
+    titleEnd: "without losing clarity.",
     subtitle:
       "Over six years delivering high-demand platforms with Node.js, NestJS, React and cloud: from self-service kiosks in 90+ branches to fiscal pipelines processing millions of documents per month.",
     primaryCta: "View projects",
     contactCta: "Get in touch",
     secondaryCta: "Download resume",
-    scroll: "Scroll to explore",
+    scroll: "See more",
     availability: "Based in Brazil, working remotely",
   },
   metrics: {
-    title: "Results that matter",
+    title: "Big numbers",
     items: [
       {
         from: 0,
@@ -57,10 +57,10 @@ export const en: Dictionary = {
   },
   about: {
     eyebrow: "About",
-    title: "Engineering with a product mindset",
+    title: "About the work",
     paragraphs: [
       "I am a computer engineer and have been building software since 2018. Today I work as a senior full stack developer, designing cloud-native architectures on GCP and OpenShift and leading a team of five developers technically.",
-      "I value well-defined domains, automated testing and deliveries that truly remove manual work. From fiscal XML processing integrated with SEFAZ to React interfaces used daily by dozens of people, the focus is the same: reliability, clarity and scale.",
+      "I value well-defined domains, automated testing and deliveries that truly remove manual work. From fiscal XML processing integrated with SEFAZ to React interfaces used day to day by dozens of people.",
     ],
     skills: [
       { title: "Languages", items: ["TypeScript", "Python", "C#", "SQL"] },
@@ -132,9 +132,9 @@ export const en: Dictionary = {
         remote: true,
         highlights: [
           "Architected and developed an accounting platform serving 500+ business clients and processing over 1 million electronic invoices (NF-e) per month.",
-          "Built high-performance XML ingestion and validation pipelines integrated with SEFAZ, ensuring accuracy, fiscal compliance and scalability.",
-          "Automated recurring fiscal analysis workflows used daily by 40+ internal users, reducing manual effort and operational risk.",
-          "Designed a scalable, multi-tenant architecture with well-defined domains, supporting continuous growth in clients, users and invoice volume.",
+          "Built high-performance XML ingestion and validation pipelines integrated with SEFAZ. The pipeline validates XML and handles the invoice volume.",
+          "Automated recurring fiscal analysis workflows. The flow runs every day for 40+ internal users.",
+          "Designed a multi-tenant architecture with domains split by client.",
         ],
         stack: [
           "Node.js",
@@ -156,9 +156,9 @@ export const en: Dictionary = {
         remote: true,
         highlights: [
           "Delivered the self-service kiosk for Grupo Equatorial, automating 6+ services and deployed in 90+ branches across MA, PA, PI and AL, with high availability and strong security.",
-          "Built an application that automates critical legal processes, cutting execution time from about 60 minutes to roughly 2 minutes.",
-          "Designed cloud-native architectures on GCP and OpenShift, prioritizing scalability, fault tolerance and performance in high-demand enterprise environments.",
-          "Led and mentored a team of 5 developers, promoting best practices in architecture, code quality and software engineering.",
+          "Automated a legal process. Time dropped from about 60 minutes of manual work to about 2 minutes, with automation covering part of the flow.",
+          "Designed cloud-native architectures on GCP and OpenShift for high-load environments.",
+          "Led and mentored 5 developers on architecture and code quality.",
         ],
         stack: [
           "Node.js",
@@ -182,8 +182,8 @@ export const en: Dictionary = {
         period: "Jun 2023 - Apr 2024",
         remote: true,
         highlights: [
-          "Worked on 8+ high-impact projects for strategic clients such as Stix (10M+ active users), keeping around 90% of deliveries on time.",
-          "Designed and implemented unit and integration testing standards for a major client, raising the technical maturity of the projects.",
+          "Worked on 8+ projects, including Stix (10M+ active users), with about 90% of deliveries on time.",
+          "Defined unit and integration testing standards for a large client.",
           "Reduced technical debt through continuous automated testing, maintaining a minimum of 70% coverage in active projects.",
         ],
         stack: [
@@ -204,7 +204,7 @@ export const en: Dictionary = {
         period: "May 2021 - Jun 2023",
         remote: false,
         highlights: [
-          "Built an intelligent lead selection platform that grew the active customer base from 82k to over 1 million, directly impacting company revenue.",
+          "Built lead selection that grew the active base from 82k to over 1 million.",
           "Created a lead targeting solution based on geospatial data, increasing campaign effectiveness.",
           "Delivered a sales management system that centralized KPIs and automated management reporting.",
         ],
@@ -230,7 +230,7 @@ export const en: Dictionary = {
         remote: false,
         highlights: [
           "Built a voucher and coupon management system for gas subsidy programs, automating operational flows.",
-          "Supported and maintained IT infrastructure, ensuring system stability and business continuity.",
+          "Supported and maintained IT infrastructure.",
         ],
         stack: ["PHP", "Git", "Infrastructure"],
       },
@@ -250,7 +250,7 @@ export const en: Dictionary = {
       {
         name: "NextStage",
         description:
-          "Website with AI-generated product review articles, with tracking of offers and prices, comparisons and deal highlights.",
+          "Website with AI-generated product review articles, with price tracking, comparisons and listed deals.",
         stack: ["Next.js", "NestJS", "PostgreSQL", "Redis", "TypeORM"],
         url: "https://nextstage.tech",
       },
@@ -292,7 +292,7 @@ export const en: Dictionary = {
       {
         name: "Landing Page NextStage",
         description:
-          "Landing page offering paid traffic, software development and digital marketing services.",
+          "Landing page for paid traffic, software development and digital marketing.",
         stack: ["Next.js", "React"],
         url: "https://lp.nextstage.tech",
       },
@@ -334,9 +334,8 @@ export const en: Dictionary = {
   },
   contact: {
     eyebrow: "Contact",
-    title: "Shall we build something solid?",
-    subtitle:
-      "Open to conversations about architecture, technical leadership and new engineering challenges.",
+    title: "Get in touch",
+    subtitle: "Open to conversations about architecture and technical leadership.",
     whatsapp: "WhatsApp",
     email: "Email",
     linkedin: "LinkedIn",
